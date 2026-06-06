@@ -1,11 +1,16 @@
 # Changelog
 
-## [Unreleased] - 2026-06-06
+## [v0.1.0-next] - 2026-06-06
 
 ### Added
 
-- initial README with bounty board (1aeae2a)
+- add CHANGELOG generator skill (bounty #1) (454263a)
+
+### Fixed
+
+- restructure changelog skill for bounty acceptance criteria (bab2610)
 
 ### Changed
 
-- Initial commit (a80a580)
+- docs: polish changelog skill README and refresh sample output (fee76e2)
+
