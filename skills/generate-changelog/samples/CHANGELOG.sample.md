@@ -8,9 +8,10 @@
 
 ### Fixed
 
-- restructure changelog skill for bounty acceptance criteria (bab2610)
+- restructure changelog skill for bounty acceptance criteria (3e7a583)
 
 ### Changed
 
-- docs: polish changelog skill README and refresh sample output (fee76e2)
+- docs: refresh changelog sample from live repo output (1b3f5a6)
+- docs: polish changelog skill README and refresh sample output (99be38e)
 
