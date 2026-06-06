@@ -1,31 +1,36 @@
 # SafeGuard Hook
 
-Claude Code pre-tool-use hook，自动拦截危险bash命令。
+Claude Code `PreToolUse` hook that blocks destructive bash commands before they execute.
 
-## 安装
+## Install (2 commands)
 
 ```bash
-# 一键安装
-mkdir -p ~/.claude/hooks/
-curl -o ~/.claude/hooks/pre-tool-use https://raw.githubusercontent.com/curry202504/claude-builders-bounty/main/hooks/pre-tool-use
-chmod +x ~/.claude/hooks/pre-tool-use
+mkdir -p ~/.claude/hooks && cp pre-tool-use ~/.claude/hooks/ && chmod +x ~/.claude/hooks/pre-tool-use
+cp settings.json ~/.claude/settings.json
 ```
 
-## 拦截能力
+Restart Claude Code (or start a new session) so `~/.claude/settings.json` is loaded.
 
-| 模式 | 拦截 |
-|------|------|
-| `rm -rf /` | ✅ 阻止 |
-| `git push --force` | ✅ 阻止 |
-| `DROP TABLE/DATABASE` | ✅ 阻止 |
-| `TRUNCATE TABLE` | ✅ 阻止 |
-| `DELETE FROM` 无WHERE | ✅ 阻止 |
-| `mkfs` / `dd if=` | ✅ 阻止 |
-| `chmod 000` | ✅ 阻止 |
-| `curl | sh` | ✅ 阻止 |
+## What it blocks
 
-## 日志
+| Pattern | Why |
+|---------|-----|
+| `rm -rf` / `rm --recursive --force` | Recursive force delete |
+| `DROP TABLE` | SQL table destruction |
+| `git push --force` / `git push -f` | Rewrites remote history |
+| `TRUNCATE` | SQL table truncation |
+| `DELETE FROM ...` (without `WHERE`) | Unconditional SQL row deletion |
 
-所有被阻止的命令记录到: `~/.claude/hooks/blocked.log`
+## Blocked log
 
-格式: `[时间戳] 已阻止 | 项目路径 | 原因 | 命令`
+Every blocked attempt is appended to `~/.claude/hooks/blocked.log` with timestamp, command, project path, and reason:
+
+```
+[2026-06-06T12:34:56Z] Command: rm -rf /tmp/build | Project: /home/user/project | Reason: Recursive force delete (rm -rf)
+```
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
